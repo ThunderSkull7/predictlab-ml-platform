@@ -65,7 +65,7 @@ HistGradientBoosting (`0.6663 ± 0.0172`) was selected by the declared rule (hig
 
 ### Why Numbers Changed Since Baseline
 
-Compared to the pre-refactor historical baseline (`docs/baseline_before_refactor.md`), the seed (`42`), 5-fold stratified CV protocol, 80/20 split, and 47-feature preprocessing are unchanged. The small differences in CV PR-AUC (e.g., Logistic Regression `0.6616` → `0.6609`; Random Forest `0.6079` baseline / `0.6642` constrained → `0.6627`; HistGradientBoosting `0.6684` tuned → `0.6663`) reflect the simplified fixed hyperparameters in `scripts/run_experiment.py` (lines 35–65) and the removal of nested tuning and calibration layers.
+Compared to the pre-refactor historical baseline (`docs/baseline_before_refactor.md`), the seed (`42`), 5-fold stratified CV protocol, 80/20 split, and 47-feature preprocessing are unchanged. The small differences in CV PR-AUC (e.g., Logistic Regression `0.6616` → `0.6609`; Random Forest `0.6079` baseline / `0.6642` constrained → `0.6627`; HistGradientBoosting `0.6684` tuned → `0.6663`) reflect the fixed hyperparameters in `scripts/run_experiment.py` (lines 35–65, chosen from training-set CV only, never the holdout set) and the removal of nested tuning and calibration layers. Earlier pre-refactor README figures (`LR 0.6558`, `RF 0.6421`) could not be traced to a specific configuration in the current repository artifacts.
 
 ### Protected Holdout Evaluation (Evaluated Once, `n = 1,409`, threshold = `0.50`)
 
