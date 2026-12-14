@@ -1,0 +1,42 @@
+[
+  {
+    "model_name": "Dummy (Prior)",
+    "pr_auc_mean": 0.2653532460941748,
+    "pr_auc_std": 9.424729039040346e-05,
+    "roc_auc_mean": 0.5,
+    "roc_auc_std": 0.0,
+    "f1_mean": 0.0,
+    "precision_mean": 0.0,
+    "recall_mean": 0.0
+  },
+  {
+    "model_name": "Logistic Regression",
+    "pr_auc_mean": 0.6609460198740204,
+    "pr_auc_std": 0.017354944897873054,
+    "roc_auc_mean": 0.8459511647739533,
+    "roc_auc_std": 0.008349873820152148,
+    "f1_mean": 0.6004300127102398,
+    "precision_mean": 0.6603011089822513,
+    "recall_mean": 0.551170568561873
+  },
+  {
+    "model_name": "Random Forest",
+    "pr_auc_mean": 0.6627213478922473,
+    "pr_auc_std": 0.023045921137864547,
+    "roc_auc_mean": 0.8475766775093835,
+    "roc_auc_std": 0.008955218373345335,
+    "f1_mean": 0.573669192648919,
+    "precision_mean": 0.6727372646490168,
+    "recall_mean": 0.5010033444816054
+  },
+  {
+    "model_name": "HistGradientBoosting",
+    "pr_auc_mean": 0.6662847762494676,
+    "pr_auc_std": 0.017235201916990968,
+    "roc_auc_mean": 0.846258116872175,
+    "roc_auc_std": 0.008192956387100117,
+    "f1_mean": 0.5809635485750275,
+    "precision_mean": 0.6616265544131895,
+    "recall_mean": 0.5183946488294314
+  }
+]

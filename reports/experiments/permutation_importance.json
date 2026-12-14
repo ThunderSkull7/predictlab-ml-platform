@@ -1,0 +1,52 @@
+[
+  {
+    "feature": "Contract",
+    "importance_mean": 0.11885694036883113,
+    "importance_std": 0.023731095531968876
+  },
+  {
+    "feature": "tenure",
+    "importance_mean": 0.10480006250519391,
+    "importance_std": 0.013070433287788319
+  },
+  {
+    "feature": "TotalCharges",
+    "importance_mean": 0.04514944869205202,
+    "importance_std": 0.007476250060819701
+  },
+  {
+    "feature": "InternetService",
+    "importance_mean": 0.028529837835585416,
+    "importance_std": 0.009228976830501404
+  },
+  {
+    "feature": "MonthlyCharges",
+    "importance_mean": 0.01879733141426172,
+    "importance_std": 0.009545168926226798
+  },
+  {
+    "feature": "TechSupport",
+    "importance_mean": 0.017919953823096312,
+    "importance_std": 0.005834019144550376
+  },
+  {
+    "feature": "OnlineSecurity",
+    "importance_mean": 0.015576837662373022,
+    "importance_std": 0.009609997240905067
+  },
+  {
+    "feature": "PaperlessBilling",
+    "importance_mean": 0.006739131391463505,
+    "importance_std": 0.007101046496193398
+  },
+  {
+    "feature": "MultipleLines",
+    "importance_mean": 0.0038144160344054435,
+    "importance_std": 0.0063440179137843585
+  },
+  {
+    "feature": "OnlineBackup",
+    "importance_mean": 0.0031798819675509906,
+    "importance_std": 0.0023700242167239223
+  }
+]

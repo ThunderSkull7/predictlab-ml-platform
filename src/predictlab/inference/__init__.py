@@ -1,10 +1,7 @@
-"""Inference engine module for production churn predictions."""
+"""Inference module for PredictLab."""
 
 from predictlab.inference.engine import InferenceEngine
 from predictlab.inference.schemas import (
-    RAW_PREDICTORS,
-    BatchPredictionOutput,
-    BatchPredictionRecord,
     CustomerInputRecord,
     InferenceError,
     InferenceValidationError,
@@ -15,12 +12,8 @@ from predictlab.inference.schemas import (
 __all__ = [
     "InferenceEngine",
     "CustomerInputRecord",
-    "SinglePredictionOutput",
-    "BatchPredictionRecord",
-    "BatchPredictionOutput",
     "InferenceError",
     "InferenceValidationError",
     "ModelArtifactError",
-    "RAW_PREDICTORS",
+    "SinglePredictionOutput",
 ]
-

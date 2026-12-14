@@ -1,3 +1,6 @@
+# HISTORICAL AND UNRUNNABLE: Retained for archival reference only.
+# Imports predictlab.thresholding and calibration modules removed in Phase 4.
+
 """PredictLab — Phase 5: Calibration, Threshold Analysis, Explainability & Inference Experiment Pipeline.
 
 Executes leakage-free nested probability calibration cross-validation, cost-sensitive threshold tuning,
