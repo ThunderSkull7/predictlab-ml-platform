@@ -61,7 +61,11 @@ Models were compared on the training set (`n = 5,634`) using 5-fold stratified C
 | Random Forest | 0.6627 ± 0.0230 | 0.8476 ± 0.0135 | 0.5737 | 0.6744 | 0.4997 |
 | **HistGradientBoosting** | **0.6663 ± 0.0172** | **0.8463 ± 0.0123** | **0.5810** | **0.6666** | **0.5157** |
 
-HistGradientBoosting was best in this experiment by CV PR-AUC (`0.6663`), outperforming Logistic Regression (`0.6609`) by a modest margin of `+0.0054`.
+HistGradientBoosting (`0.6663 ± 0.0172`) was selected by the declared rule (highest mean CV PR-AUC). However, Logistic Regression (`0.6609 ± 0.0174`), Random Forest (`0.6627 ± 0.0230`), and HistGradientBoosting (`0.6663 ± 0.0172`) are all within one CV standard deviation of each other, so HistGradientBoosting is **not** shown to be statistically significantly better than the other two models.
+
+### Why Numbers Changed Since Baseline
+
+Compared to the pre-refactor historical baseline (`docs/baseline_before_refactor.md`), the seed (`42`), 5-fold stratified CV protocol, 80/20 split, and 47-feature preprocessing are unchanged. The small differences in CV PR-AUC (e.g., Logistic Regression `0.6616` → `0.6609`; Random Forest `0.6079` baseline / `0.6642` constrained → `0.6627`; HistGradientBoosting `0.6684` tuned → `0.6663`) reflect the simplified fixed hyperparameters in `scripts/run_experiment.py` (lines 35–65) and the removal of nested tuning and calibration layers.
 
 ### Protected Holdout Evaluation (Evaluated Once, `n = 1,409`, threshold = `0.50`)
 
@@ -77,7 +81,7 @@ HistGradientBoosting was best in this experiment by CV PR-AUC (`0.6663`), outper
 
 ## 7. Feature Importance
 
-Top 10 raw features by permutation importance (mean drop in holdout PR-AUC over 10 repeats, `random_state=42`):
+Top 10 raw features by permutation importance (mean drop in holdout PR-AUC over 10 repeats, `random_state=42`). Permutation importance is computed on the **holdout set (`X_test`, `y_test`)** *after* model selection and final fitting so that it measures PR-AUC degradation on unseen data and **never influences model selection**:
 
 | Rank | Feature | Mean PR-AUC Drop | Std |
 |---:|---|---:|---:|

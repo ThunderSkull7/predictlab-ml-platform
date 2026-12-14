@@ -170,8 +170,10 @@ def main() -> None:
     )
     print(f"Confusion Matrix: TN={tn}, FP={fp}, FN={fn}, TP={tp}")
 
-    # Global permutation importance (top 10 raw features on holdout set)
-    # Replace blank TotalCharges (tenure == 0) with "0.0" before shuffling so
+    # Global permutation importance (top 10 raw features on holdout set).
+    # Computed on X_test/y_test AFTER model selection and final fitting so it
+    # measures PR-AUC drop on unseen data and never influences model selection.
+    # Replace blank TotalCharges (tenure == 0) with 0.0 before shuffling so
     # independent column permutation does not trigger NaN + tenure > 0 validation.
     X_test_perm = X_test.copy()
     X_test_perm["TotalCharges"] = pd.to_numeric(X_test_perm["TotalCharges"], errors="coerce").fillna(0.0)
