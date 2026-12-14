@@ -24,7 +24,7 @@ This project investigates retrospective binary classification of customer churn 
 - **`customerID` exclusion:** Dropped prior to modelling so identifiers cannot leak into features.
 - **`TotalCharges` blank-string fix:** 11 rows in the raw CSV contain whitespace-only `TotalCharges` values, all occurring at `tenure == 0`. Inside the `Pipeline`, `TelcoCleaner` coerces `TotalCharges` to numeric and imputes `0.0` for `tenure == 0` (raising an error if `TotalCharges` is missing when `tenure > 0`).
 - **Leakage-safe `Pipeline`:** Imputers, `StandardScaler` (for Logistic Regression), and `OneHotEncoder(handle_unknown="ignore")` are fitted **only** on training folds inside `sklearn.pipeline.Pipeline`.
-- **Feature set:** 47 baseline preprocessed features. (A standalone 47-vs-52 feature ablation experiment is documented in `scripts/run_phase4_experiments.py`.)
+- **Feature set:** 47 baseline preprocessed features. In the standalone ablation (`scripts/run_phase4_experiments.py`, using default `HistGradientBoostingClassifier`, CV PR-AUC `0.6523` vs `0.6663` in the main experiment's fixed-hyperparameter HGB), the 52-feature set (`0.6444`) showed no improvement (`Δ = -0.0079` PR-AUC, within one CV standard deviation), so the simpler 47-feature set was kept.
 
 ---
 
@@ -65,7 +65,7 @@ HistGradientBoosting (`0.6663 ± 0.0172`) was selected by the declared rule (hig
 
 ### Why Numbers Changed Since Baseline
 
-Compared to the pre-refactor historical baseline (`docs/baseline_before_refactor.md`), the seed (`42`), 5-fold stratified CV protocol, 80/20 split, and 47-feature preprocessing are unchanged. The small differences in CV PR-AUC (e.g., Logistic Regression `0.6616` → `0.6609`; Random Forest `0.6079` baseline / `0.6642` constrained → `0.6627`; HistGradientBoosting `0.6684` tuned → `0.6663`) reflect the fixed hyperparameters in `scripts/run_experiment.py` (lines 35–65, chosen from training-set CV only, never the holdout set) and the removal of nested tuning and calibration layers. Earlier pre-refactor README figures (`LR 0.6558`, `RF 0.6421`) could not be traced to a specific configuration in the current repository artifacts.
+Compared to the pre-refactor historical baseline (`docs/baseline_before_refactor.md`), the seed (`42`), 5-fold stratified CV protocol, 80/20 split, and 47-feature preprocessing are unchanged. The small differences in CV PR-AUC (e.g., Logistic Regression `0.6616` → `0.6609`; Random Forest `0.6079` baseline / `0.6642` constrained → `0.6627`; HistGradientBoosting `0.6684` tuned → `0.6663`) reflect the fixed hyperparameters in `scripts/run_experiment.py` (lines 35–65, fixed hyperparameters, not tuned in this project; origin of the values predates the refactor) and the removal of nested tuning and calibration layers. Earlier pre-refactor README figures (`LR 0.6558`, `RF 0.6421`) could not be traced to a specific configuration in the current repository artifacts.
 
 ### Protected Holdout Evaluation (Evaluated Once, `n = 1,409`, threshold = `0.50`)
 
